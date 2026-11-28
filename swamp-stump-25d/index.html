@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Swamp Stump — 2.5D vignette</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0b0c10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    canvas#view {
+      display: block;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: auto;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.55);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="view" width="960" height="540"></canvas>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
