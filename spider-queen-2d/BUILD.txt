@@ -1,0 +1,8 @@
+Spider Queen 2D private test snapshot
+source: SplazePine workshop spider-queen-wizard
+commit: 645007ca48409d2bd1eaca4ff1188fdb3c915713
+label: Look test A v2
+built with: python3 tools/build.py (game.html matched the committed build)
+look: ?look=a is the painted base; game.html with no query is the default kit art
+noindex + robots Disallow at repo root
+not gated, not a live release
