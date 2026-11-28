@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Spider Queen — Section 2 (playable core)</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0c0a10;
+      color: #e8e0d4;
+      font: 14px/1.4 ui-sans-serif, system-ui, sans-serif;
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas {
+      display: block;
+      background: #120e16;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+      touch-action: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="960" height="540"></canvas>
+  <script src="./data/game.js"></script>
+  <script src="./src/game.js"></script>
+  <script src="./src/render.js"></script>
+  <script src="./src/hook.js"></script>
+  <script src="./src/main.js"></script>
+</body>
+</html>
