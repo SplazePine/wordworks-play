@@ -1,0 +1,66 @@
+{
+  "spec_version": "creature-spec-draft-0",
+  "name": "Puddle Slime",
+  "body_plan": "slime",
+  "unit_body_size": 0.8,
+  "polish": 1,
+  "engine_base_prims": 8,
+  "morph_partner_prims": 0,
+  "motion": {
+    "speed": 0.25,
+    "min_turn_radius": 0.6,
+    "frame_dt": 0.016666666666666666,
+    "duty": 0.6,
+    "stride": 0.6,
+    "step_height": 0.04,
+    "swing_curve": "sextic",
+    "side_phase": 0.5
+  },
+  "parts": [
+    {
+      "name": "nucleus",
+      "socket": "core",
+      "prim": "ellipsoid",
+      "params": {
+        "c": [
+          0,
+          0.02,
+          0.04
+        ],
+        "r": [
+          0.07,
+          0.06,
+          0.07
+        ]
+      },
+      "blend": {
+        "mode": "smooth_union",
+        "k": 0.04
+      }
+    },
+    {
+      "name": "antenna",
+      "socket": "front",
+      "mirror": true,
+      "prim": "tapered_capsule",
+      "params": {
+        "a": [
+          0.03,
+          0.04,
+          0.02
+        ],
+        "b": [
+          0.08,
+          0.14,
+          0.08
+        ],
+        "ra": 0.02,
+        "rb": 0.008
+      },
+      "blend": {
+        "mode": "smooth_union",
+        "k": 0.02
+      }
+    }
+  ]
+}

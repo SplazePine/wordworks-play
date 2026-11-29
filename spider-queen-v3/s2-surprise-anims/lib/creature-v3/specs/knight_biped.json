@@ -1,0 +1,190 @@
+{
+  "body_plan": "biped",
+  "engine_base_prims": 30,
+  "legs": [
+    {
+      "L1": 0.46,
+      "L2": 0.46,
+      "hip": [
+        -0.1,
+        0.85,
+        0.0
+      ],
+      "k": 0.035,
+      "mirror": true,
+      "name": "leg",
+      "phase": 0.0,
+      "pole": [
+        0,
+        0,
+        1
+      ],
+      "radius_foot": 0.035,
+      "radius_hip": 0.06,
+      "radius_knee": 0.045,
+      "rest_foot": [
+        -0.11,
+        0.04,
+        0.0
+      ]
+    }
+  ],
+  "morph_partner_prims": 40,
+  "motion": {
+    "duty": 0.6,
+    "frame_dt": 0.016666666666666666,
+    "min_turn_radius": 0.8,
+    "side_phase": 0.5,
+    "speed": 0.5,
+    "step_height": 0.06,
+    "stride": 0.6,
+    "swing_curve": "quartic"
+  },
+  "name": "Clean Knight (biped)",
+  "parts": [
+    {
+      "blend": {
+        "k": 0.03,
+        "mode": "smooth_union"
+      },
+      "name": "helm",
+      "params": {
+        "a": [
+          0,
+          0.08000000000000007,
+          -0.02
+        ],
+        "b": [
+          0,
+          0.28,
+          0.0
+        ],
+        "ra": 0.11,
+        "rb": 0.07
+      },
+      "prim": "round_cone",
+      "socket": "head"
+    },
+    {
+      "blend": {
+        "k": 0.02,
+        "mode": "chamfer"
+      },
+      "mirror": true,
+      "name": "pauldron",
+      "params": {
+        "t": 0.012,
+        "c": [
+          -0.2,
+          -0.08000000000000007,
+          -0.05
+        ],
+        "r": [
+          0.22,
+          0.28,
+          0.08
+        ]
+      },
+      "prim": "shell",
+      "socket": "shoulder"
+    },
+    {
+      "blend": {
+        "k": 0.0,
+        "mode": "union"
+      },
+      "name": "sword",
+      "params": {
+        "c": [
+          0.0,
+          0.32,
+          0.06
+        ],
+        "half": [
+          0.02,
+          0.4,
+          0.05
+        ],
+        "r": 0.008
+      },
+      "prim": "rounded_box",
+      "socket": "hand.R"
+    },
+    {
+      "blend": {
+        "k": 0.04,
+        "mode": "smooth_union"
+      },
+      "detail": {
+        "lipschitz": 1.5,
+        "type": "cloth"
+      },
+      "name": "cloak",
+      "params": {
+        "t": 0.01,
+        "c": [
+          0,
+          0.020000000000000018,
+          0.009999999999999995
+        ],
+        "r": [
+          0.22,
+          0.28,
+          0.08
+        ]
+      },
+      "prim": "shell",
+      "socket": "spine.2"
+    },
+    {
+      "blend": {
+        "k": 0.01,
+        "mode": "smooth_subtract"
+      },
+      "name": "visor",
+      "params": {
+        "c": [
+          0,
+          0.15000000000000013,
+          0.08
+        ],
+        "interior": "conservative",
+        "r": [
+          0.06,
+          0.015,
+          0.03
+        ]
+      },
+      "prim": "ellipsoid",
+      "socket": "head"
+    },
+    {
+      "blend": {
+        "k": 0.05,
+        "mode": "smooth_union"
+      },
+      "detail": {
+        "lipschitz": 75,
+        "type": "metal"
+      },
+      "name": "armor",
+      "params": {
+        "c": [
+          0,
+          0.08000000000000007,
+          0.009999999999999998
+        ],
+        "r": [
+          0.2,
+          0.25,
+          0.13
+        ]
+      },
+      "prim": "ellipsoid",
+      "socket": "chest"
+    }
+  ],
+  "polish": 0,
+  "spec_version": "creature-spec-draft-0",
+  "unit_body_size": 1.0
+}
