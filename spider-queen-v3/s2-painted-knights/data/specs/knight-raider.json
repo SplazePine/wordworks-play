@@ -1,0 +1,869 @@
+{
+ "spec_version": "creature-spec-draft-0",
+ "name": "Knight Raider v3 (biped)",
+ "body_plan": "biped",
+ "unit_body_size": 1.0,
+ "polish": 1,
+ "engine_base_prims": 7,
+ "morph_partner_prims": 0,
+ "motion": {
+  "speed": 0.5,
+  "stride": 0.62,
+  "duty": 0.6,
+  "step_height": 0.07,
+  "min_turn_radius": 0.8,
+  "side_phase": 0.5,
+  "swing_curve": "quartic",
+  "frame_dt": 0.016666666666666666
+ },
+ "legs": [
+  {
+   "name": "leg",
+   "L1": 0.46,
+   "L2": 0.44,
+   "hip": [
+    -0.1,
+    0.85,
+    0.0
+   ],
+   "rest_foot": [
+    -0.11,
+    0.04,
+    0.0
+   ],
+   "k": 0.035,
+   "mirror": true,
+   "phase": 0.0,
+   "pole": [
+    0,
+    0,
+    1
+   ],
+   "radius_hip": 0.088,
+   "radius_knee": 0.068,
+   "radius_foot": 0.052
+  }
+ ],
+ "parts": [
+  {
+   "name": "helm",
+   "prim": "ellipsoid",
+   "socket": "head",
+   "mat": "STEEL",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.03
+   },
+   "params": {
+    "c": [
+     0,
+     0.02,
+     0.0
+    ],
+    "r": [
+     0.108,
+     0.125,
+     0.112
+    ]
+   }
+  },
+  {
+   "name": "faceplate",
+   "prim": "ellipsoid",
+   "socket": "head",
+   "mat": "STEEL",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.03
+   },
+   "params": {
+    "c": [
+     0,
+     -0.03,
+     0.045
+    ],
+    "r": [
+     0.088,
+     0.105,
+     0.085
+    ]
+   }
+  },
+  {
+   "name": "visor",
+   "prim": "ellipsoid",
+   "socket": "head",
+   "mat": "STEEL",
+   "blend": {
+    "mode": "smooth_subtract",
+    "k": 0.01
+   },
+   "params": {
+    "c": [
+     0,
+     0.02,
+     0.118
+    ],
+    "r": [
+     0.075,
+     0.012,
+     0.03
+    ],
+    "interior": "conservative"
+   }
+  },
+  {
+   "name": "plume_a",
+   "prim": "round_cone",
+   "socket": "head",
+   "mat": "PLUME",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.04
+   },
+   "params": {
+    "a": [
+     0,
+     0.17,
+     -0.03
+    ],
+    "b": [
+     0,
+     0.31,
+     -0.14
+    ],
+    "ra": 0.03,
+    "rb": 0.022
+   }
+  },
+  {
+   "name": "plume_b",
+   "prim": "round_cone",
+   "socket": "head",
+   "mat": "PLUME",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.03
+   },
+   "params": {
+    "a": [
+     0,
+     0.31,
+     -0.14
+    ],
+    "b": [
+     0,
+     0.22,
+     -0.3
+    ],
+    "ra": 0.022,
+    "rb": 0.006
+   }
+  },
+  {
+   "name": "plume_c",
+   "prim": "round_cone",
+   "socket": "head",
+   "mat": "PLUME",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.03
+   },
+   "params": {
+    "a": [
+     0,
+     0.16,
+     -0.05
+    ],
+    "b": [
+     0.0,
+     0.33,
+     -0.06
+    ],
+    "ra": 0.02,
+    "rb": 0.008
+   }
+  },
+  {
+   "name": "gorget",
+   "prim": "ellipsoid",
+   "socket": "head",
+   "mat": "STEEL",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.04
+   },
+   "params": {
+    "c": [
+     0,
+     -0.13,
+     0.0
+    ],
+    "r": [
+     0.115,
+     0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "name": "breastplate",
+   "prim": "ellipsoid",
+   "socket": "chest",
+   "mat": "STEEL",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.04
+   },
+   "params": {
+    "c": [
+     0,
+     0.04,
+     0.02
+    ],
+    "r": [
+     0.195,
+     0.215,
+     0.145
+    ]
+   }
+  },
+  {
+   "name": "hip_plate",
+   "prim": "ellipsoid",
+   "socket": "pelvis",
+   "mat": "STEEL",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.04
+   },
+   "params": {
+    "c": [
+     0,
+     0.0,
+     0.0
+    ],
+    "r": [
+     0.17,
+     0.12,
+     0.13
+    ]
+   }
+  },
+  {
+   "name": "tabard_front",
+   "prim": "rounded_box",
+   "socket": "chest",
+   "mat": "NAVY",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0,
+     -0.13,
+     0.172
+    ],
+    "half": [
+     0.085,
+     0.24,
+     0.012
+    ],
+    "r": 0.01
+   }
+  },
+  {
+   "name": "tabard_trim",
+   "prim": "rounded_box",
+   "socket": "chest",
+   "mat": "GOLD",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0.088,
+     -0.13,
+     0.176
+    ],
+    "half": [
+     0.008,
+     0.24,
+     0.013
+    ],
+    "r": 0.008
+   },
+   "mirror": true
+  },
+  {
+   "name": "emblem_v",
+   "prim": "rounded_box",
+   "socket": "chest",
+   "mat": "GOLD",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0,
+     0.0,
+     0.19
+    ],
+    "half": [
+     0.014,
+     0.085,
+     0.006
+    ],
+    "r": 0.008
+   }
+  },
+  {
+   "name": "emblem_h",
+   "prim": "rounded_box",
+   "socket": "chest",
+   "mat": "GOLD",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0,
+     0.04,
+     0.19
+    ],
+    "half": [
+     0.06,
+     0.013,
+     0.006
+    ],
+    "r": 0.008
+   }
+  },
+  {
+   "name": "belt",
+   "prim": "torus",
+   "socket": "pelvis",
+   "mat": "LEATHER",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.01
+   },
+   "params": {
+    "c": [
+     0,
+     0.07,
+     0.0
+    ],
+    "R": 0.14,
+    "r": 0.021
+   }
+  },
+  {
+   "name": "buckle",
+   "prim": "rounded_box",
+   "socket": "pelvis",
+   "mat": "GOLD",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0,
+     0.07,
+     0.15
+    ],
+    "half": [
+     0.026,
+     0.026,
+     0.01
+    ],
+    "r": 0.008
+   }
+  },
+  {
+   "name": "skirt_front",
+   "prim": "rounded_box",
+   "socket": "pelvis",
+   "mat": "NAVY",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0,
+     -0.2,
+     0.1
+    ],
+    "half": [
+     0.095,
+     0.22,
+     0.012
+    ],
+    "r": 0.01
+   }
+  },
+  {
+   "name": "skirt_back",
+   "prim": "rounded_box",
+   "socket": "pelvis",
+   "mat": "NAVY",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0,
+     -0.2,
+     -0.1
+    ],
+    "half": [
+     0.11,
+     0.24,
+     0.012
+    ],
+    "r": 0.01
+   }
+  },
+  {
+   "name": "pauldron",
+   "prim": "ellipsoid",
+   "socket": "shoulder",
+   "mat": "STEEL",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.03
+   },
+   "params": {
+    "c": [
+     0.03,
+     0.03,
+     0.0
+    ],
+    "r": [
+     0.105,
+     0.075,
+     0.095
+    ]
+   },
+   "mirror": true
+  },
+  {
+   "name": "pauldron_trim",
+   "prim": "torus",
+   "socket": "shoulder",
+   "mat": "GOLD",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.01
+   },
+   "params": {
+    "c": [
+     0.03,
+     0.0,
+     0.0
+    ],
+    "R": 0.09,
+    "r": 0.008
+   }
+  },
+  {
+   "name": "upper_plate",
+   "prim": "round_cone",
+   "socket": "shoulder",
+   "mat": "LEGS",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.03
+   },
+   "params": {
+    "a": [
+     0,
+     -0.02,
+     0
+    ],
+    "b": [
+     0.05,
+     -0.19,
+     0.0
+    ],
+    "ra": 0.07,
+    "rb": 0.062
+   },
+   "mirror": true
+  },
+  {
+   "name": "vambrace",
+   "prim": "round_cone",
+   "socket": "hand",
+   "mat": "LEGS",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.03
+   },
+   "params": {
+    "a": [
+     0,
+     0.0,
+     0.0
+    ],
+    "b": [
+     -0.045,
+     0.22,
+     -0.03
+    ],
+    "ra": 0.052,
+    "rb": 0.064
+   },
+   "mirror": true
+  },
+  {
+   "name": "grip",
+   "prim": "round_cone",
+   "socket": "hand.R",
+   "mat": "LEATHER",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.01
+   },
+   "params": {
+    "a": [
+     0,
+     0.0,
+     -0.07
+    ],
+    "b": [
+     0,
+     0.0,
+     0.05
+    ],
+    "ra": 0.017,
+    "rb": 0.017
+   }
+  },
+  {
+   "name": "crossguard",
+   "prim": "rounded_box",
+   "socket": "hand.R",
+   "mat": "GOLD",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0,
+     0.0,
+     0.065
+    ],
+    "half": [
+     0.095,
+     0.014,
+     0.014
+    ],
+    "r": 0.01
+   }
+  },
+  {
+   "name": "pommel",
+   "prim": "ellipsoid",
+   "socket": "hand.R",
+   "mat": "GOLD",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.01
+   },
+   "params": {
+    "c": [
+     0,
+     0.0,
+     -0.085
+    ],
+    "r": [
+     0.024,
+     0.024,
+     0.024
+    ]
+   }
+  },
+  {
+   "name": "blade",
+   "prim": "round_cone",
+   "socket": "hand.R",
+   "mat": "BLADE",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.008
+   },
+   "params": {
+    "a": [
+     0,
+     -0.005,
+     0.08
+    ],
+    "b": [
+     0,
+     -0.26,
+     0.8
+    ],
+    "ra": 0.028,
+    "rb": 0.007
+   }
+  },
+  {
+   "name": "shield_rim",
+   "prim": "rounded_box",
+   "socket": "hand.L",
+   "mat": "GOLD",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0,
+     0.08,
+     0.09
+    ],
+    "half": [
+     0.158,
+     0.215,
+     0.014
+    ],
+    "r": 0.02
+   }
+  },
+  {
+   "name": "shield_point",
+   "prim": "ellipsoid",
+   "socket": "hand.L",
+   "mat": "GOLD",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.01
+   },
+   "params": {
+    "c": [
+     0,
+     -0.15,
+     0.09
+    ],
+    "r": [
+     0.095,
+     0.1,
+     0.014
+    ]
+   }
+  },
+  {
+   "name": "shield_face",
+   "prim": "rounded_box",
+   "socket": "hand.L",
+   "mat": "BLADE",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0,
+     0.08,
+     0.104
+    ],
+    "half": [
+     0.135,
+     0.19,
+     0.016
+    ],
+    "r": 0.02
+   }
+  },
+  {
+   "name": "shield_face_pt",
+   "prim": "ellipsoid",
+   "socket": "hand.L",
+   "mat": "BLADE",
+   "blend": {
+    "mode": "smooth_union",
+    "k": 0.01
+   },
+   "params": {
+    "c": [
+     0,
+     -0.14,
+     0.104
+    ],
+    "r": [
+     0.075,
+     0.085,
+     0.016
+    ]
+   }
+  },
+  {
+   "name": "shield_cross_v",
+   "prim": "rounded_box",
+   "socket": "hand.L",
+   "mat": "GOLD",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0,
+     0.07,
+     0.124
+    ],
+    "half": [
+     0.016,
+     0.125,
+     0.006
+    ],
+    "r": 0.008
+   }
+  },
+  {
+   "name": "shield_cross_h",
+   "prim": "rounded_box",
+   "socket": "hand.L",
+   "mat": "GOLD",
+   "blend": {
+    "mode": "union",
+    "k": 0.0
+   },
+   "params": {
+    "c": [
+     0,
+     0.12,
+     0.124
+    ],
+    "half": [
+     0.07,
+     0.016,
+     0.006
+    ],
+    "r": 0.008
+   }
+  }
+ ],
+ "game_ext": {
+  "slots": {
+   "STEEL": 0,
+   "LEGS": 1,
+   "GOLD": 2,
+   "DARK": 3,
+   "LEATHER": 4,
+   "NAVY": 5,
+   "NAVY2": 6,
+   "PLUME": 7,
+   "BLADE": 0
+  },
+  "colors": [
+   "#98a0b2",
+   "#6c7488",
+   "#d9b24f",
+   "#1a1c22",
+   "#5a4030",
+   "#1a2f78",
+   "#12205a",
+   "#2a50b8"
+  ],
+  "mats": [
+   [
+    0.32,
+    0.9,
+    0.0,
+    0.85,
+    0,
+    "none",
+    0,
+    1
+   ],
+   [
+    0.4,
+    0.8,
+    0.0,
+    0.7,
+    0,
+    "none",
+    0,
+    1
+   ],
+   [
+    0.25,
+    1.0,
+    0.0,
+    0.85,
+    0,
+    "none",
+    0,
+    1
+   ],
+   [
+    0.5,
+    0.2,
+    0.0,
+    0.0,
+    0,
+    "none",
+    0,
+    1
+   ],
+   [
+    0.7,
+    0.2,
+    0.0,
+    0.0,
+    0,
+    "none",
+    0,
+    1
+   ],
+   [
+    0.8,
+    0.1,
+    0.0,
+    0.0,
+    0,
+    "cloth",
+    0.8,
+    22
+   ],
+   [
+    0.8,
+    0.1,
+    0.0,
+    0.0,
+    0,
+    "cloth",
+    0.8,
+    22
+   ],
+   [
+    0.75,
+    0.15,
+    0.0,
+    0.0,
+    0,
+    "cloth",
+    0.6,
+    30
+   ]
+  ],
+  "rim": 1.3,
+  "view": {
+   "camDist": 1.95,
+   "pitch": 0.83,
+   "cell": 128,
+   "drawScale": 0.84,
+   "strideDist": 62
+  }
+ }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Paint &amp; Camera Kit v1.1 — minimal drop-in</title>
+  <style>
+    html, body { margin: 0; background: #12141a; color: #eee; font: 14px/1.4 sans-serif; }
+    canvas { display: block; background: #1b1e26; }
+    p { margin: 8px 12px; }
+  </style>
+</head>
+<body>
+<canvas id="c" width="960" height="540"></canvas>
+<p>ST.PAINTCAM canvas25d demo — no external art. Open this file through a local static server so the relative <code>../</code> scripts load.</p>
+<script src="../vendor/camspell.js"></script>
+<script src="../vendor/worldspell.js"></script>
+<script src="../vendor/tilespell.js"></script>
+<script src="../vendor/light2d.js"></script>
+<script src="../vendor/firespell.js"></script>
+<script src="../lookspell.js"></script>
+<script src="../depthspell.js"></script>
+<script src="../paintcam.js"></script>
+<script src="../hook.js"></script>
+<script>
+(function () {
+  const c = document.getElementById("c");
+  const ctx = c.getContext("2d");
+  const kit = ST.PAINTCAM.create({ preset: "canvas25d" });
+  kit.setView({ ox: 0, oy: 0 });          // game-owned camera; no Camspell / Worldspell needed (v1.1)
+  kit.setMood("westGate");                // optional zone haze knobs (v1.1); omit for the v1 haze
+  const depth = ST.DEPTH.create("haze 0.12\nfore fade 40 min 0.2");
+  kit.depth = depth;
+
+  function albedo(g) {
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = "#2a3340"; g.fillRect(0, 0, 960, 540);
+    g.fillStyle = "#3d4a3a"; g.fillRect(0, 280, 960, 260);
+    g.fillStyle = "#c9b48a"; g.fillRect(0, 268, 960, 18);
+  }
+  const bodies = [
+    { x: 360, y: 420, w: 70, h: 150, name: "left" },
+    { x: 520, y: 430, w: 64, h: 140, name: "right" }
+  ];
+  function ysort(g) {
+    g.fillStyle = "#6b7280";
+    bodies.forEach(function (a) {
+      g.fillRect(a.x - a.w / 2, a.y - a.h, a.w, a.h);
+      g.fillStyle = "#222"; g.beginPath(); g.ellipse(a.x, a.y, a.w * 0.28, 8, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#8a909a";
+    });
+  }
+  kit.draw(ctx, 0, bodies, {
+    albedo: albedo,
+    ysort: ysort,
+    underOpt: { bake: true, umbra: 0 }
+  });
+
+  const parity = ST.PAINTCAM.swamp3dParity(ST.PAINTCAM.PRESETS.swamp3d);
+  window.DONE = { kitVersion: ST.PAINTCAM.version, preset: kit.lookState().preset, swamp3dParity: parity };
+  if (window.PaintCamHook) {
+    PaintCamHook.install({   // merges into an existing window.__game, never clobbers (v1.1)
+      version: "paintcam-minimal-0.1.1-proposed",
+      getState: function () { return { preset: kit.lookState().preset, kitVersion: ST.PAINTCAM.version }; }
+    });
+    window.__game.seed(1);
+  }
+})();
+</script>
+</body>
+</html>

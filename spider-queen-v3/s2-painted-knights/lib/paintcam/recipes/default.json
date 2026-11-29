@@ -1,0 +1,49 @@
+{
+  "id": "look-test2-cooldown-v1.1",
+  "note": "Official Lookspell Test 2 cool-down (PREREG-2). Test 1 B3 1.883 stays on record and is not rescored.",
+  "lairQuery": "gb=1.7&ks=1&soft=0.8&len=1.1&brood=1&rise=44&bs=1.25&ah=150&l2=1&pk=2.6&poolr=85&ambk=3.1&hk=1.3&pool=1.1&dl=1&floor=0.55&cg=5&bake=1&occl=0&upper=350,290,3.8&moon=0.6,0.45,0.8,wash,0.8,#a09070&flick=1&gauto=1&crisp=1&fup=1.0&over=2,3,stand,cap,0.35,soft,rim,1,#c8a878&look=glow 0.45 3 4|glow 0.4 7 18&hglow=0.50&cfade=0.8&lfade=0.6&ka=0.75&umbra=0",
+  "umbraDefault": 0,
+  "lookText": "glow 0.45 3 4\nglow 0.4 7 18",
+  "hotPlantQuery": "gb=1.7&ks=1&soft=0.8&len=1.1&brood=1&rise=44&bs=1.25&ah=150&l2=1&pk=2.6&poolr=85&ambk=3.1&hk=1.3&pool=1.1&dl=1&floor=0.55&cg=5&bake=1&occl=0&upper=350,290,3.8&moon=0.6,0.45,0.8,wash,0.6&flick=1&gauto=1&crisp=1&fup=1.0&over=2,2,stand&look=shoulder 0.84 0.6|glow 0.45 3 4|glow 0.4 8 18&cfade=0.8&lfade=0.6&ka=0.75",
+  "notes_stage2": "hglow 0.50 (was official Test 2 0.55) so T1 peasClip stays <= 10 on this box (0.55 scored 10.44). umbraDefault 0: bounded F5 crisp-core/texture attempt could not reach shadow 0.10 without breaking H3c/T2.",
+  "kitVersion": "0.1.1-proposed",
+  "note_v1_1": "lairQuery / hotPlantQuery are the frozen v1 regression recipes (Gametools lair only; crisp=1 there is an explicit opt-in for compact casters and is NOT the kit default). Kit defaults: crisp 0, merge hook, cached Lookspell, fast light list, haze 0.72 unless a mood/knob is set.",
+  "defaults": {
+    "crisp": 0,
+    "umbra": 0,
+    "fullCanvasCast": false,
+    "hookMerge": true,
+    "hazeStrength": 0.72,
+    "mood": null
+  },
+  "moon": {
+    "dx": 0.6,
+    "dy": 0.45,
+    "k": 0.8
+  },
+  "portableKeys": [
+    "look",
+    "hglow",
+    "moon",
+    "umbra",
+    "crisp",
+    "cfade",
+    "lfade",
+    "gauto",
+    "ka"
+  ],
+  "moods": {
+    "westGate": {
+      "hazeStrength": 0.34,
+      "hazeStart": 0.2
+    },
+    "chasm": {
+      "hazeStrength": 0.46,
+      "hazeStart": 0.26
+    },
+    "nest": {
+      "hazeStrength": 0.3,
+      "hazeStart": 0.18
+    }
+  }
+}
