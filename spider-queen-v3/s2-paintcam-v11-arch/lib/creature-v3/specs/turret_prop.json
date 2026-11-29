@@ -1,0 +1,95 @@
+{
+  "body_plan": "turret",
+  "engine_base_prims": 8,
+  "morph_partner_prims": 0,
+  "name": "Brass Turret",
+  "parts": [
+    {
+      "blend": {
+        "k": 0.0,
+        "mode": "union"
+      },
+      "detail": {
+        "lipschitz": 80,
+        "type": "metal"
+      },
+      "name": "base",
+      "params": {
+        "c": [
+          0,
+          0.2,
+          0
+        ],
+        "half": [
+          0.3,
+          0.2,
+          0.3
+        ],
+        "r": 0.03
+      },
+      "prim": "rounded_box",
+      "socket": "root"
+    },
+    {
+      "blend": {
+        "k": 0.02,
+        "mode": "chamfer"
+      },
+      "name": "ring",
+      "params": {
+        "R": 0.28,
+        "r": 0.03
+      },
+      "prim": "torus",
+      "socket": "yaw"
+    },
+    {
+      "blend": {
+        "k": 0.03,
+        "mode": "smooth_union"
+      },
+      "name": "barrel",
+      "params": {
+        "a": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "b": [
+          0.0,
+          0.05,
+          0.75
+        ],
+        "ra": 0.09,
+        "rb": 0.05
+      },
+      "prim": "round_cone",
+      "socket": "pitch"
+    },
+    {
+      "blend": {
+        "k": 0.01,
+        "mode": "smooth_subtract"
+      },
+      "name": "muzzle",
+      "params": {
+        "c": [
+          0.0,
+          0.0,
+          0.01
+        ],
+        "interior": "conservative",
+        "r": [
+          0.04,
+          0.04,
+          0.03
+        ]
+      },
+      "prim": "ellipsoid",
+      "socket": "pitch.tip"
+    }
+  ],
+  "polish": 2,
+  "spec_version": "creature-spec-draft-0",
+  "unit_body_size": 1.0
+}

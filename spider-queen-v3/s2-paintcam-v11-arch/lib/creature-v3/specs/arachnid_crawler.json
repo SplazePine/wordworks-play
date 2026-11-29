@@ -1,0 +1,199 @@
+{
+ "body_plan": "crawler",
+ "engine_base_prims": 40,
+ "legs": [
+  {
+   "L1": 0.28,
+   "L2": 0.32,
+   "hip": [
+    -0.12,
+    0.22,
+    0.21
+   ],
+   "k": 0.03,
+   "mirror": true,
+   "name": "pair0",
+   "phase": 0,
+   "pole": [
+    -0.3,
+    1,
+    0
+   ],
+   "radius_foot": 0.01,
+   "radius_hip": 0.022,
+   "radius_knee": 0.017,
+   "rest_foot": [
+    -0.34,
+    0.02,
+    0.45
+   ]
+  },
+  {
+   "L1": 0.28,
+   "L2": 0.32,
+   "hip": [
+    -0.12,
+    0.22,
+    0.07
+   ],
+   "k": 0.03,
+   "mirror": true,
+   "name": "pair1",
+   "phase": 0.5,
+   "pole": [
+    -0.3,
+    1,
+    0
+   ],
+   "radius_foot": 0.01,
+   "radius_hip": 0.022,
+   "radius_knee": 0.017,
+   "rest_foot": [
+    -0.34,
+    0.02,
+    0.15
+   ]
+  },
+  {
+   "L1": 0.28,
+   "L2": 0.32,
+   "hip": [
+    -0.12,
+    0.22,
+    -0.07
+   ],
+   "k": 0.03,
+   "mirror": true,
+   "name": "pair2",
+   "phase": 0,
+   "pole": [
+    -0.3,
+    1,
+    0
+   ],
+   "radius_foot": 0.01,
+   "radius_hip": 0.022,
+   "radius_knee": 0.017,
+   "rest_foot": [
+    -0.34,
+    0.02,
+    -0.15
+   ]
+  },
+  {
+   "L1": 0.28,
+   "L2": 0.32,
+   "hip": [
+    -0.12,
+    0.22,
+    -0.21
+   ],
+   "k": 0.03,
+   "mirror": true,
+   "name": "pair3",
+   "phase": 0.5,
+   "pole": [
+    -0.3,
+    1,
+    0
+   ],
+   "radius_foot": 0.01,
+   "radius_hip": 0.022,
+   "radius_knee": 0.017,
+   "rest_foot": [
+    -0.34,
+    0.02,
+    -0.45
+   ]
+  }
+ ],
+ "morph_partner_prims": 0,
+ "motion": {
+  "duty": 0.62,
+  "frame_dt": 0.016666666666666666,
+  "min_turn_radius": 1.2,
+  "side_phase": 0.5,
+  "speed": 0.45,
+  "step_height": 0.1,
+  "stride": 0.4,
+  "swing_curve": "sextic"
+ },
+ "name": "Safe Arachnid (crawler)",
+ "parts": [
+  {
+   "blend": {
+    "k": 0.01,
+    "mode": "smooth_union"
+   },
+   "mirror": true,
+   "name": "fang",
+   "params": {
+    "a": [
+     0.03,
+     0.18,
+     0.32
+    ],
+    "b": [
+     0.03,
+     0.08,
+     0.38
+    ],
+    "ra": 0.02,
+    "rb": 0.004
+   },
+   "prim": "round_cone",
+   "socket": "head"
+  },
+  {
+   "blend": {
+    "k": 0.06,
+    "mode": "smooth_union"
+   },
+   "detail": {
+    "lipschitz": 23,
+    "type": "chitin"
+   },
+   "name": "abdomen",
+   "params": {
+    "c": [
+     0,
+     0.3,
+     -0.35
+    ],
+    "r": [
+     0.2,
+     0.17,
+     0.26
+    ]
+   },
+   "prim": "ellipsoid",
+   "socket": "spine.end"
+  },
+  {
+   "blend": {
+    "k": 0.0,
+    "mode": "union"
+   },
+   "count": 4,
+   "mirror": true,
+   "name": "eye",
+   "params": {
+    "c": [
+     0.04,
+     0.26,
+     0.3
+    ],
+    "r": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "prim": "ellipsoid",
+   "socket": "head"
+  }
+ ],
+ "polish": 1,
+ "spec_version": "creature-spec-draft-0",
+ "unit_body_size": 0.8
+}
