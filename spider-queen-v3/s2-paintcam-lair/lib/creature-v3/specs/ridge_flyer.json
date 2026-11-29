@@ -1,0 +1,69 @@
+{
+  "spec_version": "creature-spec-draft-0",
+  "name": "Ridge Flyer",
+  "body_plan": "flyer",
+  "unit_body_size": 1.0,
+  "polish": 1,
+  "engine_base_prims": 22,
+  "morph_partner_prims": 0,
+  "motion": {
+    "speed": 0.7,
+    "min_turn_radius": 1.1,
+    "frame_dt": 0.016666666666666666,
+    "duty": 0.6,
+    "stride": 0.6,
+    "step_height": 0.04,
+    "swing_curve": "sextic",
+    "side_phase": 0.5,
+    "wing_beat_length": 0.45,
+    "hover_flap_hz": 1.4,
+    "wing_span": 0.62,
+    "wing_flap": 0.55,
+    "wing_angle": 0.12
+  },
+  "parts": [
+    {
+      "name": "crest",
+      "socket": "head",
+      "prim": "rounded_box",
+      "params": {
+        "c": [
+          0,
+          0.1,
+          0.02
+        ],
+        "half": [
+          0.012,
+          0.09,
+          0.06
+        ],
+        "r": 0.008
+      },
+      "blend": {
+        "mode": "smooth_union",
+        "k": 0.02
+      }
+    },
+    {
+      "name": "tail_fin",
+      "socket": "tail",
+      "prim": "ellipsoid",
+      "params": {
+        "c": [
+          0,
+          0.02,
+          -0.06
+        ],
+        "r": [
+          0.04,
+          0.09,
+          0.12
+        ]
+      },
+      "blend": {
+        "mode": "smooth_union",
+        "k": 0.03
+      }
+    }
+  ]
+}
