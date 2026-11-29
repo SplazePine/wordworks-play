@@ -1,0 +1,122 @@
+{
+  "spec_version": "creature-spec-draft-0",
+  "name": "Hill Beast (quadruped)",
+  "body_plan": "quadruped",
+  "unit_body_size": 1.1,
+  "polish": 1,
+  "engine_base_prims": 18,
+  "morph_partner_prims": 0,
+  "motion": {
+    "speed": 0.4,
+    "min_turn_radius": 1.0,
+    "frame_dt": 0.016666666666666666,
+    "duty": 0.6,
+    "stride": 0.6,
+    "step_height": 0.045,
+    "swing_curve": "sextic",
+    "side_phase": 0.5
+  },
+  "legs": [
+    {
+      "name": "fore",
+      "hip": [
+        -0.16,
+        0.36,
+        0.24
+      ],
+      "rest_foot": [
+        -0.2,
+        0.04,
+        0.3
+      ],
+      "L1": 0.22,
+      "L2": 0.22,
+      "radius_hip": 0.05,
+      "radius_knee": 0.04,
+      "radius_foot": 0.032,
+      "pole": [
+        0,
+        0,
+        1
+      ],
+      "k": 0.03,
+      "phase": 0.0,
+      "mirror": true
+    },
+    {
+      "name": "hind",
+      "hip": [
+        -0.16,
+        0.36,
+        -0.24
+      ],
+      "rest_foot": [
+        -0.2,
+        0.04,
+        -0.3
+      ],
+      "L1": 0.26,
+      "L2": 0.26,
+      "radius_hip": 0.055,
+      "radius_knee": 0.042,
+      "radius_foot": 0.034,
+      "pole": [
+        0,
+        0,
+        1
+      ],
+      "k": 0.03,
+      "phase": 0.5,
+      "mirror": true
+    }
+  ],
+  "parts": [
+    {
+      "name": "horn",
+      "socket": "head",
+      "mirror": true,
+      "prim": "round_cone",
+      "params": {
+        "a": [
+          0.05,
+          0.08,
+          0.04
+        ],
+        "b": [
+          0.08,
+          0.2,
+          0.0
+        ],
+        "ra": 0.028,
+        "rb": 0.008
+      },
+      "blend": {
+        "mode": "smooth_union",
+        "k": 0.02
+      }
+    },
+    {
+      "name": "tail",
+      "socket": "spine.end",
+      "prim": "tapered_capsule",
+      "params": {
+        "a": [
+          0,
+          0.02,
+          -0.02
+        ],
+        "b": [
+          0,
+          0.06,
+          -0.38
+        ],
+        "ra": 0.045,
+        "rb": 0.016
+      },
+      "blend": {
+        "mode": "smooth_union",
+        "k": 0.04
+      }
+    }
+  ]
+}
