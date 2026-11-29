@@ -1,0 +1,82 @@
+{
+  "body_plan": "serpentine",
+  "engine_base_prims": 12,
+  "morph_partner_prims": 20,
+  "name": "River Serpent",
+  "parts": [
+    {
+      "blend": {
+        "k": 0.05,
+        "mode": "smooth_union"
+      },
+      "count": 3,
+      "detail": {
+        "fixed": true,
+        "lipschitz": 12,
+        "type": "scales"
+      },
+      "name": "body",
+      "params": {
+        "p0": [
+          0,
+          0.1,
+          0.8
+        ],
+        "p1": [
+          0.2,
+          0.1,
+          0
+        ],
+        "p2": [
+          0,
+          0.1,
+          -0.8
+        ],
+        "ra": 0.09,
+        "rb": 0.02
+      },
+      "prim": "bezier_tube",
+      "socket": "spine"
+    },
+    {
+      "blend": {
+        "k": 0.02,
+        "mode": "smooth_union"
+      },
+      "name": "frill",
+      "params": {
+        "R": 0.12,
+        "r": 0.012
+      },
+      "prim": "torus",
+      "socket": "head"
+    },
+    {
+      "blend": {
+        "k": 0.015,
+        "mode": "smooth_union"
+      },
+      "mirror": true,
+      "name": "horn",
+      "params": {
+        "a": [
+          0.05,
+          0.05,
+          0.0
+        ],
+        "b": [
+          0.08,
+          0.15,
+          -0.05
+        ],
+        "ra": 0.03,
+        "rb": 0.008
+      },
+      "prim": "tapered_capsule",
+      "socket": "head"
+    }
+  ],
+  "polish": 1,
+  "spec_version": "creature-spec-draft-0",
+  "unit_body_size": 1.6
+}
