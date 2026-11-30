@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Bayou Bounty — Gate 2 (PROPOSED)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0b1714; }
+  canvas#game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: crosshair; }
+  .ov { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; pointer-events: none; font-family: Georgia, 'Palatino Linotype', serif; }
+  .ov.show { display: flex; }
+  .ov.top { align-items: flex-start; padding-top: 7vh; }
+  .ov.top .panel { padding: 14px 24px 12px; max-width: 470px; background: linear-gradient(180deg, rgba(58,38,20,0.84), rgba(34,22,12,0.84)); }
+  .ov.top .panel h1 { font-size: 34px; }
+  .panel { pointer-events: auto; min-width: 340px; max-width: 520px; padding: 20px 28px 18px; text-align: center; color: #f6e3b4;
+    background: linear-gradient(180deg, rgba(58,38,20,0.92), rgba(34,22,12,0.92)); border: 3px solid #b8893c; border-radius: 12px;
+    box-shadow: 0 0 0 2px #3a2614, 0 10px 40px rgba(0,0,0,0.55), inset 0 0 22px rgba(255,200,110,0.12); }
+  .panel h1 { margin: 0 0 2px; font-size: 40px; letter-spacing: 3px; color: #ffd27a; text-shadow: 0 2px 0 #3a2410, 0 0 18px rgba(255,190,90,0.45); }
+  .panel h2 { margin: 0 0 6px; font-size: 26px; color: #ffd27a; }
+  .panel p { margin: 6px 0; font-size: 15px; line-height: 1.35; color: #ecdcb6; }
+  .panel .keys { font-size: 12.5px; color: #cdbb92; }
+  .btn { pointer-events: auto; display: inline-block; margin: 10px 6px 0; padding: 8px 18px; font: bold 15px Georgia, serif; color: #2a1a08; cursor: pointer;
+    background: linear-gradient(180deg, #ffd98a, #d9a344); border: 2px solid #6b4a1e; border-radius: 8px; box-shadow: 0 2px 0 #4a3010; }
+  .btn:hover { filter: brightness(1.08); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0; font-size: 15px; }
+  .row input[type=range] { width: 200px; accent-color: #d9a344; }
+  .row input[type=checkbox] { width: 18px; height: 18px; accent-color: #d9a344; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="ov-title" class="ov show top"><div class="panel">
+  <h1>BAYOU BOUNTY</h1>
+  <p>Harpoon gators &amp; swamp spirits, scoop up floating treasure, and haul it home to the lantern dock.</p>
+  <p class="keys">WASD / Arrows steer · Mouse + Click or Space harpoon · Shift / Right-click Oar Surge<br>[1] SurfaceSpell · [2] PaintCam v1.1 · F fullscreen · Esc pause · R restart</p>
+  <span class="btn" id="btn-start">Cast Off — Enter</span>
+</div></div>
+
+<div id="ov-pause" class="ov"><div class="panel">
+  <h2>Paused</h2>
+  <div class="row"><label for="sl-music">Music</label><input id="sl-music" type="range" min="0" max="100" value="50"></div>
+  <div class="row"><label for="sl-sfx">SFX</label><input id="sl-sfx" type="range" min="0" max="100" value="70"></div>
+  <div class="row"><label for="sl-light">Lighting</label><input id="sl-light" type="range" min="0" max="100" value="100"></div>
+  <div class="row"><label for="cb-ss">[1] SurfaceSpell</label><input id="cb-ss" type="checkbox" checked></div>
+  <div class="row"><label for="cb-pc">[2] PaintCam v1.1</label><input id="cb-pc" type="checkbox" checked></div>
+  <span class="btn" id="btn-resume">Resume — Esc</span><span class="btn" id="btn-restart">Restart — R</span>
+</div></div>
+
+<div id="ov-end" class="ov"><div class="panel">
+  <h2 id="end-title">Bounty Banked!</h2>
+  <p id="end-text"></p>
+  <span class="btn" id="btn-retry">Paddle Again — Enter</span>
+</div></div>
+
+<!-- Paint & Camera Kit v1.1 (vendored verbatim) -->
+<script src="vendor/paint-and-camera-kit-v1.1-20261129/vendor/camspell.js"></script>
+<script src="vendor/paint-and-camera-kit-v1.1-20261129/lookspell.js"></script>
+<script src="vendor/paint-and-camera-kit-v1.1-20261129/depthspell.js"></script>
+<script src="vendor/paint-and-camera-kit-v1.1-20261129/paintcam.js"></script>
+<script src="vendor/paint-and-camera-kit-v1.1-20261129/hook.js"></script>
+<!-- SurfaceSpell v1 (vendored verbatim; env modules only) -->
+<script src="vendor/surfacespell-v1-20261129/surfacespell.js"></script>
+<script src="vendor/surfacespell-v1-20261129/lightshaft.js"></script>
+<script src="vendor/surfacespell-v1-20261129/organicprop.js"></script>
+<!-- game -->
+<script src="js/audio.js"></script>
+<script src="js/actors25d.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
