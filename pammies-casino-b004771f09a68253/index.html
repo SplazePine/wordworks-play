@@ -2,6 +2,7 @@
 <html lang="en"><head>
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
 <title>Slotty Pammie's Casino · Slice 1 (PROPOSED, not DONE) · play coins only</title>
 <style>
 html,body{margin:0;height:100%;background:#07050b;overflow:hidden;touch-action:none}
@@ -10001,7 +10002,7 @@ function render() {
   else if (lv === 'floor' && LAY.portrait) drawPortraitFloor();
   else if (lv === 'floor') { const St = KI.at(S.t % 36000); drawWorld(KI, St, V, KI.fx(St, V));
     txt('Pammies', 30, 70, 54, GOLD, 'left', 'cursive'); txt('LEVEL ' + G.level + '  ·  XP ' + Math.floor(G.xp), 30, 110, 20, CREAM, 'left');
-    if (S.near >= 0) { const m = MACHINES[S.near]; txt('E · ' + (G.level < m[2] ? 'TAKE A LOOK (OPENS AT LEVEL ' + m[2] + ')' : m[3] ? 'PLAY ' + m[1].toUpperCase() : 'TAKE A LOOK'), W / 2, 820, 24, GOLD); }
+    if (Number.isInteger(S.near) && S.near >= 0 && MACHINES[S.near]) { const m = MACHINES[S.near]; txt('E · ' + (G.level < m[2] ? 'TAKE A LOOK (OPENS AT LEVEL ' + m[2] + ')' : m[3] ? 'PLAY ' + m[1].toUpperCase() : 'TAKE A LOOK'), W / 2, 820, 24, GOLD); }
     if (S.cardT >= 0) firstLook(Math.min(1, S.cardT * 3)); }
   else if (lv && lv.startsWith('m:') && S.cab) drawCabinet();
   else if (lv === 'peak') drawPeak(V);
@@ -10477,7 +10478,7 @@ loop.on('late', KI.late(flow));   // errata E3: unpack {dt} for sm.step
 // ---------- state ----------
 const saved = store.read('pammie') || {};
 const G = { coins: saved.coins || 25000, xp: saved.xp || 0, level: saved.level || 1, bet: 100, turbo: !!saved.turbo, settings: Object.assign({ music: 7, sfx: 9, lighting: 'full', motion: 'on' }, saved.settings || {}) };
-const S = { t: 0, peakT: 0, guest: { x: 800, y: 700 }, target: null, near: null, cardT: -1, fxCab: null, banner: null, toast: '' };
+const S = { t: 0, peakT: 0, guest: { x: 800, y: 700 }, target: null, near: -1, cardT: -1, fxCab: null, banner: null, toast: '' };
 let guest, lady, barman, cabSprites = [];
 const LADY_PATH = [[700, 560], [1010, 640], [590, 720], [1180, 530], [860, 780]]; let ladyI = 0;
 const STAND_FRAME = 2;   // walk-3: feet together, the most "standing" pose of the 6-frame cycle
@@ -10565,8 +10566,11 @@ function tick(dt) {
   sprites.update(dt);
 }
 
-loop.on('logic', ({ dt }) => tick(dt));
-loop.on('render', () => render());
+// SplazeLoop schedules the next frame only after a frame returns, so one throw would stop the game for good (the t668u launch freeze).
+// Keep the loop alive and report the first error of each kind loudly instead (tests count console errors).
+const loopErr = {}; const guard = (k, f) => { try { f(); } catch (e) { if (!loopErr[k]) { loopErr[k] = 1; console.error('[pammie ' + k + ']', e); } } };
+loop.on('logic', ({ dt }) => guard('tick', () => tick(dt)));
+loop.on('render', () => guard('render', () => render()));
 // ---------- boot ----------
 const IMG = {}; const loadImg = (n, src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { IMG[n] = i; ok(); }; i.onerror = no; i.src = src; });
 async function boot() {
